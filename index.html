@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.10.0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
+<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.10.1"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
 <style>
 *{box-sizing:border-box}body{--text:Aptos,"Segoe UI",system-ui,Arial,sans-serif;--title:"Aptos Display",var(--text);margin:0;background:#faf9f7;color:#251f24;font:16px/1.4 var(--text);--b:#791a37;--line:#dedbd9}main{max-width:1280px;padding:26px 4%;margin:auto}header,.bar,nav,section,.tools,.datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:var(--b);font-size:14px}header b,small{font-size:13px;letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3{font:600 48px/1.1 var(--title);margin:14px 0}h1{letter-spacing:-1px}h2{font-size:32px;margin:6px 0}h3{font-size:25px}p{margin:5px 0}button,input,select,summary,a{font:inherit;color:inherit;cursor:pointer}button,input,select,.choice{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;min-height:42px}input,select{width:100%}button:hover,summary:hover,a:hover{color:var(--b);background:#f8edf1}button.on{color:white;background:var(--b);border-color:var(--b)}section{background:linear-gradient(112deg,#4c1226,#811d3c);color:white;padding:22px 26px;border-radius:14px;margin:20px 0}section small{color:#f5d6b1}section p{font-size:14px}section button{background:transparent;color:white;border-color:#bc8595}#dates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#dates a{color:white;border:1px solid #ffffff50;text-decoration:none;padding:11px 15px;border-radius:8px;text-align:center;font-size:14px}#dates a:hover{background:#ffffff20}#dates b{display:block;font:600 24px var(--title);margin-bottom:4px}#dates span{color:#ffe0e8}details.info{color:#58505a;font-size:14px;margin-bottom:20px}nav{justify-content:flex-start;gap:7px}nav button{border-radius:30px}.filters{display:grid;grid-template-columns:1.2fr 1.7fr;gap:12px;margin:18px 0 12px}label,.lab{font-size:14px;color:#625b60;display:block}input,select,.choice{margin-top:5px;color:#251f24}select{appearance:none;padding-right:24px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23791a37' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat}.tools{justify-content:flex-start;font-size:14px}.tools button{background:none;border:none;text-decoration:underline;color:var(--b);margin-left:auto}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 6px 2px 0;accent-color:var(--b)}.bar{margin:20px 0 10px}.bar sup{font:16px var(--text);color:var(--b)}.bar button{min-height:34px;padding:7px 12px}#list{border-top:1px solid #b6afb2}.row{display:grid;grid-template-columns:1.1fr 2fr 1.6fr 1.35fr .85fr .7fr;align-items:center;gap:14px;padding:15px 6px;border-bottom:1px solid var(--line)}.row:hover{background:white}.row em,.sub{display:block;color:#716972;font:14px/1.5 var(--text)}.row strong{font:600 19px var(--text)}.row a{font-size:14px;color:var(--b);text-align:right}.head{font-size:13px;color:#625b60}.price{white-space:nowrap}.tag{border-radius:5px;padding:5px 8px;display:inline-block;background:#eeedeb;font-size:14px}.priceTag,.one{background:#def1e9;color:#125541}.link{background:#e8eef5;color:#2e506e}.none{color:#99304a;background:#f7e5ea}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.grid>*{min-width:0;text-align:center;padding:9px 1px}.grid button{min-height:68px}.grid b{display:block;font:600 20px var(--text)}.grid span{font-size:13px}.grid .don{border:2px solid var(--b)}.datebar{margin:14px 0}footer{margin:24px 0;font-size:14px;color:#625b60}#alert{background:#ffedc8;color:#60210d;padding:14px;border-radius:10px;margin-bottom:14px}#alert button{margin-left:10px}.choice{position:relative}.menu{position:absolute;background:white;left:0;top:100%;width:310px;max-width:84vw;padding:12px;box-shadow:0 8px 26px #33112224;z-index:5;border-radius:10px;max-height:300px;overflow:auto}.menu label{padding:7px}.menu input{margin-bottom:6px}
 @media(max-width:950px){.filters{grid-template-columns:1fr 1fr}.period{grid-column:1/-1}.row{grid-template-columns:1fr 1.6fr 1fr}.row a{text-align:left}.head{display:none}#dates{width:100%}}
@@ -191,16 +191,33 @@ const phoneChannel=(()=>{
   const url='https://ntfy.sh/'+(await digest('afisha/topic/1/'+key)).slice(0,40)
   const mac=await crypto.subtle.importKey('raw',utf(key),{name:'HMAC',hash:'SHA-256'},false,['sign','verify'])
   const options={cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'}
+  async function transfer(path,opts={}){
+   const controller=new AbortController()
+   const timer=setTimeout(()=>controller.abort(),11000)
+   try{
+    const res=await fetch(url+path,{...options,...opts,signal:controller.signal})
+    if(!res.ok)throw Object.assign(Error('http'),{status:res.status})
+    return await res.text()
+   }finally{clearTimeout(timer)}
+  }
   async function send(id,code,updated=0){
    const msg=['a1',id,Date.now(),code,updated].join('.')
    const body=msg+'.'+hex(await crypto.subtle.sign('HMAC',mac,utf(msg)))
-   const res=await fetch(url,{...options,method:'POST',body,signal:AbortSignal.timeout(11000)})
-   if(!res.ok)throw Error('relay')
+   try{
+    await transfer('',{method:'POST',body})
+   }catch(e){
+    if(e.status&&e.status<500)throw e
+    // A lost HTTP response does not imply a lost message. Check the signed echo.
+    const echo=await read(true)
+    if(echo.some(x=>x.id===id&&x.code===code))return
+    if(code!==10)throw Object.assign(Error('unconfirmed'),{uncertain:true})
+    // Only the read-only schedule query can use the relay's webhook.
+    await transfer('/publish?message='+encodeURIComponent(body))
+   }
   }
   async function read(requests=true){
-   const res=await fetch(url+'/json?poll=1&since='+(requests?'3m':'15m'),{...options,signal:AbortSignal.timeout(11000)})
-   if(!res.ok)throw Error('relay')
-   const raw=await res.text()
+   const raw=await transfer('/json?poll=1&since='+(requests===true?'3m':'15m'))
+   if(raw.trim()&&!raw.trimStart().startsWith('{'))throw Error('invalid relay')
    if(raw.length>524288)throw Error('oversize')
    const out=[]
    for(const line of raw.split('\n').slice(-100)){
@@ -210,9 +227,9 @@ const phoneChannel=(()=>{
      if(event.event!=='message'||typeof msg!=='string'||!/^a1\.[a-f0-9]{32}\.\d{13}\.(?:[0-9]|1[0-4])\.(?:0|\d{13})\.[a-f0-9]{64}$/.test(msg))continue
      const [,id,time,code,updated,sig]=msg.split('.')
      const age=Date.now()-Number(time)
-     if(([0,8,9,10].includes(+code))!==requests||age< -60000||age>(requests?180000:900000))continue
+     if((requests!==null&&[0,8,9,10].includes(+code)!==requests)||age< -60000||age>(requests===true?180000:900000))continue
      const bytes=Uint8Array.from(sig.match(/../g),n=>parseInt(n,16))
-     if(await crypto.subtle.verify('HMAC',mac,bytes,utf(msg.slice(0,-65))))out.push({id,time:+time,code:+code,updated:+updated})
+     if(await crypto.subtle.verify('HMAC',mac,bytes,utf(msg.slice(0,-65))))out.push({id,time:+time,code:+code,updated:+updated,posted:Number(event.time)*1000||0})
     }catch{}
    }
    return out.sort((a,b)=>a.time-b.time)
@@ -523,7 +540,7 @@ function showButtons(){
  $('reload').title=secret?'Проверить все четыре театра на сервере':'Загрузить опубликованную афишу'
  $('forget').hidden=!secret
  $('pairManual').hidden=!!secret
- $('actionInfo').textContent=secret?'Этот телефон подключен. Стрелки запускают проверку после подтверждения. Часы открывают расписание.':'Стрелки загружают последнюю публикацию. Для запуска проверки открой «Публикация и iPhone» в расширении на сервере.'
+ $('actionInfo').textContent=secret?'Код сохранен на этом устройстве. Нажми часы, чтобы проверить связь с расширением и узнать расписание.':'Стрелки загружают последнюю публикацию. Для запуска проверки открой «Публикация и iPhone» в расширении на сервере.'
 }
 function finishPhone(text,bad=false){
  saveTask(null)
@@ -568,6 +585,14 @@ async function trackPhone(){
   else if(age>890000)finishPhone('Не удалось подтвердить обновление. Проверь публикацию на сервере.',true)
  }finally{checking=false}
 }
+function relayIssue(e){
+ if(e?.status===429)return 'Сервис ntfy.sh ограничил частоту запросов (429). Повтори позже.'
+ if(e?.status)return 'Сервис ntfy.sh вернул ошибку HTTP '+e.status+'.'
+ if(e?.uncertain)return 'Отправка не подтверждена. Проверь результат перед повтором.'
+ if(e?.name==='NotSupportedError'||e?.name==='OperationError'||!crypto.subtle)return 'Не удалось подписать запрос. Открой страницу в Safari по HTTPS.'
+ if(e?.message==='oversize'||e?.message==='invalid relay')return 'Сервис ntfy.sh вернул неожиданный ответ. Попробуй другую сеть.'
+ return 'Телефон не получил ответ от ntfy.sh. Попробуй мобильную сеть вместо Wi-Fi или наоборот.'
+}
 async function requestPhone(){
  if(!secret)return refresh(true)
  if(pending||working)return
@@ -581,7 +606,7 @@ async function requestPhone(){
   await channel.send(id,0)
   saveTask({id,start,marker})
   statusPhone('Запрос отправлен. Ждем подтверждения от Chrome на сервере…')
- }catch{statusPhone('Не удалось подтвердить отправку через ntfy.sh. Проверь сеть и время последнего обновления.',true);refresh(true)}
+ }catch(e){statusPhone(relayIssue(e)+' Проверь время обновления.',true);refresh(true)}
  finally{working=false;showButtons()}
 }
 function pairPrompt(code=''){
@@ -601,7 +626,7 @@ $('pairOk').onclick=()=>{
  secret=next
  saveTask(null)
  $('pairBox').close()
- statusPhone('Телефон подключен. Нажми на стрелки для проверки или на часы для настройки расписания.')
+ statusPhone('Код сохранен. Нажми на часы, чтобы проверить связь с расширением.')
 }
 $('forget').onclick=()=>{
  try{localStorage.removeItem(linkKey)}catch{}
@@ -654,6 +679,7 @@ function planEnd(text,bad=false){
  planRender()
  if(!$('scheduleBox').open&&!pending&&!working)statusPhone(text,bad)
 }
+const checkChrome='Открой «Публикация и iPhone» на сервере и проверь, меняется ли время связи за минуту.'
 async function sendPlan(code){
  if(!secret)return
  const req={id:phoneChannel.random(),code,start:Date.now()}
@@ -665,22 +691,50 @@ async function sendPlan(code){
   const relay=await phoneChannel.open(secret)
   if(planRequest!==req)return
   await relay.send(req.id,code)
- }catch{
-  if(planRequest===req)planEnd('Сервер не подтвердил запрос. Проверь связь и открой расписание еще раз.',true)
+  if(planRequest===req){
+   planStatus('Запрос отправлен. Проверяем доставку через ntfy.sh…')
+   pollPlan()
+  }
+ }catch(e){
+  if(planRequest!==req)return
+  if(e.status&&e.status<500){planEnd(relayIssue(e),true);return}
+  req.problem=relayIssue(e)
+  planStatus(req.problem+' Проверяем доставку…',true)
  }
 }
 async function pollPlan(){
  const req=planRequest
  if(!req||planPolling||!secret||document.hidden)return
- if(Date.now()-req.start>240000){
-  planEnd('Нет подтверждения. Проверь, что на сервере открыт Chrome с расширением 2.10.0 или новее. Затем заново открой расписание.',true)
-  return
- }
+ const age=Date.now()-req.start
+ if(age>900000){planEnd('Запрос устарел. Открой часы еще раз.',true);return}
  planPolling=true
  try{
   const relay=await phoneChannel.open(secret)
-  const reply=(await relay.read(false)).filter(r=>r.id===req.id&&r.code>=11).pop()
-  if(!reply||planRequest!==req)return
+  const events=await relay.read(null)
+  if(planRequest!==req)return
+  const ids=[req.id,req.retry].filter(Boolean)
+  const echo=events.find(r=>ids.includes(r.id)&&r.code===req.code)
+  if(echo)req.delivered=true
+  const reply=events.filter(r=>ids.includes(r.id)&&r.code>=11).pop()
+  if(!reply){
+   if(echo?.posted&&(echo.time-echo.posted>60000||echo.posted-echo.time>180000)){
+    planEnd('Время iPhone отличается от времени сервиса. Проверь автоматическую установку даты и времени.',true)
+    return
+   }
+   if(!req.delivered){
+    if(age>(req.code===10?32000:210000))planEnd(req.problem||'Сервис ntfy.sh не подтвердил доставку. Открой часы через другую сеть.',true)
+    return
+   }
+   if(age>210000){planEnd('Запрос есть в ntfy.sh, ответа расширения нет. '+checkChrome,true);return}
+   if(age>65000&&req.code===10&&!req.retry){
+    req.retry=phoneChannel.random()
+    await relay.send(req.retry,10)
+    if(planRequest!==req)return
+   }
+   if(age>60000)planStatus('Запрос есть в ntfy.sh. Расширение пока не ответило. '+checkChrome,true)
+   else planStatus('Запрос есть в ntfy.sh. Ждем ответ расширения, обычно до минуты.')
+   return
+  }
   if(reply.code===14){planEnd('Не удалось изменить расписание. Открой его еще раз.',true);return}
   const h=reply.code===11?6:reply.code===12?24:0
   if(req.code!==10&&h!==(req.code===8?6:24)){
@@ -690,8 +744,11 @@ async function pollPlan(){
   if(!planValue||req.code!==10)planValue=h
   const label=h?(req.code===10?'Сейчас':'Сохранено')+' · '+planLabel(h)+'\nСледующая проверка · '+stamp(reply.updated)+' МСК':'Автопроверка на паузе. Выбери интервал, чтобы ее включить.'
   planEnd(label)
- }catch{
-  if(planRequest===req)planStatus('Нет связи с сервисом команд. Продолжаем ждать ответ…',true)
+ }catch(e){
+  if(planRequest!==req)return
+  const info=relayIssue(e)
+  if(age>210000||e.status===429||(!req.delivered&&age>32000&&req.code===10))planEnd(info,true)
+  else planStatus(info+' Продолжаем ждать ответ…',true)
  }finally{planPolling=false}
 }
 $('clockBtn').onclick=()=>{
