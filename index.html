@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.9.0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
+<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.10.0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
 <style>
 *{box-sizing:border-box}body{--text:Aptos,"Segoe UI",system-ui,Arial,sans-serif;--title:"Aptos Display",var(--text);margin:0;background:#faf9f7;color:#251f24;font:16px/1.4 var(--text);--b:#791a37;--line:#dedbd9}main{max-width:1280px;padding:26px 4%;margin:auto}header,.bar,nav,section,.tools,.datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:var(--b);font-size:14px}header b,small{font-size:13px;letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3{font:600 48px/1.1 var(--title);margin:14px 0}h1{letter-spacing:-1px}h2{font-size:32px;margin:6px 0}h3{font-size:25px}p{margin:5px 0}button,input,select,summary,a{font:inherit;color:inherit;cursor:pointer}button,input,select,.choice{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;min-height:42px}input,select{width:100%}button:hover,summary:hover,a:hover{color:var(--b);background:#f8edf1}button.on{color:white;background:var(--b);border-color:var(--b)}section{background:linear-gradient(112deg,#4c1226,#811d3c);color:white;padding:22px 26px;border-radius:14px;margin:20px 0}section small{color:#f5d6b1}section p{font-size:14px}section button{background:transparent;color:white;border-color:#bc8595}#dates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#dates a{color:white;border:1px solid #ffffff50;text-decoration:none;padding:11px 15px;border-radius:8px;text-align:center;font-size:14px}#dates a:hover{background:#ffffff20}#dates b{display:block;font:600 24px var(--title);margin-bottom:4px}#dates span{color:#ffe0e8}details.info{color:#58505a;font-size:14px;margin-bottom:20px}nav{justify-content:flex-start;gap:7px}nav button{border-radius:30px}.filters{display:grid;grid-template-columns:1.2fr 1.7fr;gap:12px;margin:18px 0 12px}label,.lab{font-size:14px;color:#625b60;display:block}input,select,.choice{margin-top:5px;color:#251f24}select{appearance:none;padding-right:24px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23791a37' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat}.tools{justify-content:flex-start;font-size:14px}.tools button{background:none;border:none;text-decoration:underline;color:var(--b);margin-left:auto}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 6px 2px 0;accent-color:var(--b)}.bar{margin:20px 0 10px}.bar sup{font:16px var(--text);color:var(--b)}.bar button{min-height:34px;padding:7px 12px}#list{border-top:1px solid #b6afb2}.row{display:grid;grid-template-columns:1.1fr 2fr 1.6fr 1.35fr .85fr .7fr;align-items:center;gap:14px;padding:15px 6px;border-bottom:1px solid var(--line)}.row:hover{background:white}.row em,.sub{display:block;color:#716972;font:14px/1.5 var(--text)}.row strong{font:600 19px var(--text)}.row a{font-size:14px;color:var(--b);text-align:right}.head{font-size:13px;color:#625b60}.price{white-space:nowrap}.tag{border-radius:5px;padding:5px 8px;display:inline-block;background:#eeedeb;font-size:14px}.priceTag,.one{background:#def1e9;color:#125541}.link{background:#e8eef5;color:#2e506e}.none{color:#99304a;background:#f7e5ea}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.grid>*{min-width:0;text-align:center;padding:9px 1px}.grid button{min-height:68px}.grid b{display:block;font:600 20px var(--text)}.grid span{font-size:13px}.grid .don{border:2px solid var(--b)}.datebar{margin:14px 0}footer{margin:24px 0;font-size:14px;color:#625b60}#alert{background:#ffedc8;color:#60210d;padding:14px;border-radius:10px;margin-bottom:14px}#alert button{margin-left:10px}.choice{position:relative}.menu{position:absolute;background:white;left:0;top:100%;width:310px;max-width:84vw;padding:12px;box-shadow:0 8px 26px #33112224;z-index:5;border-radius:10px;max-height:300px;overflow:auto}.menu label{padding:7px}.menu input{margin-bottom:6px}
 @media(max-width:950px){.filters{grid-template-columns:1fr 1fr}.period{grid-column:1/-1}.row{grid-template-columns:1fr 1.6fr 1fr}.row a{text-align:left}.head{display:none}#dates{width:100%}}
@@ -105,12 +105,55 @@ header>span{display:flex;align-items:center;gap:8px;justify-content:space-betwee
 #reload:disabled{opacity:.68}
 header>span{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #reload{flex-shrink:0;min-height:42px}
+#afActions{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+#afActions .afIcon{display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:1px solid #e8dadd;background:#fff;color:var(--b);touch-action:manipulation}
+#afActions .afIcon.on{background:var(--b);color:white;border-color:var(--b)}
+#afActions .afIcon:active{transform:scale(.94)}
+#afActions button:focus-visible,.afDialog button:focus-visible{outline:2px solid #b75a79;outline-offset:3px}
+#reload.waiting svg{animation:afSpin 1.4s linear infinite}
+@keyframes afSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#reload.waiting svg{animation:none}}
+@media(max-width:760px){#afActions .afIcon{min-width:42px;width:42px;height:42px}#asof{font-size:13px;line-height:1.35;text-wrap:pretty}}
+.afDialog{padding:23px;border:0;border-radius:18px;width:min(92vw,406px);max-width:calc(100vw - 24px);color:#32232c;background:white;box-shadow:0 12px 64px #3810203b}
+.afDialog::backdrop{background:#25132080}
+.afDialog h2{color:#641632;font-size:23px;line-height:1.23;margin:0;font-weight:600;letter-spacing:-.3px}
+.afDialog p{font-size:15px;line-height:1.43;margin:15px 0;color:#5e5159;white-space:pre-line}
+.afDialog p.afHint{color:#73636b;font-size:13px;margin:12px 0 0}
+.afDialog p.bad{color:#912531}
+.afDialog .afButtons,.afDialog .afPeriods{display:flex;gap:9px}
+.afDialog .afButtons{margin-top:20px}
+.afDialog button{flex:1;padding:10px 6px;font-size:15px;font-weight:600;min-height:46px;border-radius:11px}
+.afDialog button:disabled{opacity:.55;cursor:default}
+.afDialog .afPeriods button{flex:1;font-size:14px}
+.afDialog button[aria-pressed=true]{color:var(--b);border:1px solid var(--b);background:#fcf1f4}
+.afDialog [hidden]{display:none!important}
 </style>
-<main><header><b>Москва &nbsp; / &nbsp; Санкт-Петербург</b><span><span id="asof"></span><button id="reload" type="button">Обновить</button></span></header>
+<main><header><b>Москва &nbsp; / &nbsp; Санкт-Петербург</b><span><span id="asof"></span>
+<span id="afActions">
+<button type="button" class="afIcon" id="clockBtn" aria-haspopup="dialog" title="Расписание" aria-label="Расписание проверок"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.7V12l3.6 2.2"/></svg></button>
+<button type="button" class="afIcon" id="reload" aria-label="Обновить афишу" title="Обновить афишу" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 9A9 9 0 0 0 5 6.5L3 9m0-5.5V9h5.5M3.5 15A9 9 0 0 0 19 17.5l2-2.5m0 5.5V15h-5.5"/></svg></button>
+</span></span></header>
+<dialog id="refreshBox" class="afDialog" aria-labelledby="refreshQuestion" aria-describedby="refreshHint">
+<h2 id="refreshQuestion">Вы уверены, что хотите запустить процесс обновления афиши?</h2>
+<p id="refreshHint"></p>
+<div class="afButtons"><button id="refreshNo" type="button" autofocus>Нет</button><button type="button" class="on" id="refreshYes">Да</button></div>
+</dialog>
+<dialog id="scheduleBox" class="afDialog" aria-labelledby="scheduleTitle">
+<h2 id="scheduleTitle">Расписание проверок</h2>
+<p id="planStatus" role="status" aria-live="polite"></p>
+<div id="planChoices">
+<div class="afPeriods" role="group" aria-label="Интервал проверки">
+<button type="button" id="every6" aria-pressed="false">Каждые 6 часов</button>
+<button type="button" id="every24" aria-pressed="false">Раз в день</button>
+</div>
+<p class="afHint">При смене интервала отсчет начнется с момента сохранения на сервере. Ручная проверка не сдвигает расписание. Число свободных мест показываем в течение часа после проверки.</p>
+</div>
+<div class="afButtons"><button type="button" id="planClose" autofocus>Закрыть</button><button type="button" class="on" id="planSave" disabled>Сохранить</button><button type="button" id="planPair" class="on" hidden>Подключить</button></div>
+</dialog>
 <p id="remoteNote" role="status" hidden></p>
 <dialog id="pairBox" aria-labelledby="pairTitle">
 <h2 id="pairTitle">Подключить iPhone</h2>
-<p>Кнопка «Обновить» запустит проверку четырех театров на твоем сервере. Подтверждай только свой код из расширения.</p>
+<p>Стрелки запускают проверку четырех театров после подтверждения. Часы открывают расписание. Подтверждай только свой код из расширения.</p>
 <label id="pairEntry">Код из расширения<input id="pairSecret" type="password" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
 <p>Код сохранится в этом браузере. Через ntfy.sh передаются подписанные запросы и статусы. Сервис видит IP-адреса и время, но не получает код или ключ GitHub.</p>
 <p id="pairError" role="alert"></p>
@@ -164,10 +207,10 @@ const phoneChannel=(()=>{
     if(!line||line.length>2048)continue
     try{
      const event=JSON.parse(line),msg=event.message
-     if(event.event!=='message'||typeof msg!=='string'||!/^a1\.[a-f0-9]{32}\.\d{13}\.[0-7]\.(?:0|\d{13})\.[a-f0-9]{64}$/.test(msg))continue
+     if(event.event!=='message'||typeof msg!=='string'||!/^a1\.[a-f0-9]{32}\.\d{13}\.(?:[0-9]|1[0-4])\.(?:0|\d{13})\.[a-f0-9]{64}$/.test(msg))continue
      const [,id,time,code,updated,sig]=msg.split('.')
      const age=Date.now()-Number(time)
-     if((code==='0')!==requests||age< -60000||age>(requests?180000:900000))continue
+     if(([0,8,9,10].includes(+code))!==requests||age< -60000||age>(requests?180000:900000))continue
      const bytes=Uint8Array.from(sig.match(/../g),n=>parseInt(n,16))
      if(await crypto.subtle.verify('HMAC',mac,bytes,utf(msg.slice(0,-65))))out.push({id,time:+time,code:+code,updated:+updated})
     }catch{}
@@ -442,7 +485,7 @@ function apply(next){
  repaint()
 }
 async function refresh(force=false){
- if(loading||(!force&&Date.now()-lastCheck<15000))return
+ if(loading||(!force&&($('refreshBox').open||Date.now()-lastCheck<15000)))return
  loading=true
  $('reload').disabled=true
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
@@ -475,11 +518,12 @@ function saveTask(next){
 function showButtons(){
  $('reload').disabled=loading||working||!!pending
  $('reload').classList.toggle('on',!!secret)
- $('reload').textContent=pending||working?'Ждем ответ…':'Обновить'
+ $('reload').classList.toggle('waiting',!!pending||working)
+ $('reload').setAttribute('aria-busy',String(!!pending||working))
  $('reload').title=secret?'Проверить все четыре театра на сервере':'Загрузить опубликованную афишу'
  $('forget').hidden=!secret
  $('pairManual').hidden=!!secret
- $('actionInfo').textContent=secret?'Этот телефон подключен. Кнопка «Обновить» запускает проверку четырех театров.':'«Обновить» загружает последнюю публикацию. Для запуска проверки открой «Публикация и iPhone» в расширении на сервере.'
+ $('actionInfo').textContent=secret?'Этот телефон подключен. Стрелки запускают проверку после подтверждения. Часы открывают расписание.':'Стрелки загружают последнюю публикацию. Для запуска проверки открой «Публикация и iPhone» в расширении на сервере.'
 }
 function finishPhone(text,bad=false){
  saveTask(null)
@@ -553,13 +597,15 @@ $('pairOk').onclick=()=>{
  const next=$('pairSecret').value.toLowerCase().replace(/\s/g,'')
  if(!phoneChannel.valid(next)){$('pairError').textContent='Нужны 32 знака кода из расширения.';return}
  try{localStorage.setItem(linkKey,next)}catch{$('pairError').textContent='Разреши хранить данные сайта в Safari.';return}
+ planReset()
  secret=next
  saveTask(null)
  $('pairBox').close()
- statusPhone('Код сохранен. Нажми «Обновить» для проверки всех четырех театров.')
+ statusPhone('Телефон подключен. Нажми на стрелки для проверки или на часы для настройки расписания.')
 }
 $('forget').onclick=()=>{
  try{localStorage.removeItem(linkKey)}catch{}
+ planReset()
  secret=''
  finishPhone('Телефон отключен. Для отмены доступа всех устройств отключи их в расширении.')
 }
@@ -571,19 +617,135 @@ function setupPhone(){
    const task=JSON.parse(localStorage.getItem(taskKey)||'null')
    if(task&&phoneChannel.valid(task.id)&&Number.isSafeInteger(task.start)&&Date.now()-task.start<900000){
     pending=task;statusPhone('Проверяю состояние запроса…')
-   }else statusPhone('Телефон подключен · «Обновить» запускает проверку 4 театров')
+   }
   }
  }catch{}
  showButtons()
  if(pairCandidate)pairPrompt(pairCandidate)
 }
-$('reload').onclick=requestPhone
+// Display a server acknowledgement, never a guess based on a phone preference.
+let planRequest=null,planValue=0,planActive=null,planPolling=false
+const planLabel=h=>h===6?'каждые 6 часов':'раз в день'
+function planStatus(text,bad=false){
+ $('planStatus').textContent=text
+ $('planStatus').classList.toggle('bad',bad)
+}
+function planRender(){
+ const saving=!!planRequest&&planRequest.code!==10
+ $('planChoices').hidden=!secret
+ $('planSave').hidden=!secret
+ $('planPair').hidden=!!secret
+ $('planSave').disabled=saving||!planValue||planValue===planActive
+ $('planSave').textContent=saving?'Сохраняем…':'Сохранить'
+ for(const h of [6,24]){
+  const b=$('every'+h)
+  b.setAttribute('aria-pressed',String(planValue===h))
+  b.disabled=saving
+ }
+}
+function planReset(){
+ planRequest=null;planValue=0;planActive=null
+ try{localStorage.removeItem('ballet.schedule.pending')}catch{}
+}
+function planEnd(text,bad=false){
+ planRequest=null
+ try{localStorage.removeItem('ballet.schedule.pending')}catch{}
+ planStatus(text,bad)
+ planRender()
+ if(!$('scheduleBox').open&&!pending&&!working)statusPhone(text,bad)
+}
+async function sendPlan(code){
+ if(!secret)return
+ const req={id:phoneChannel.random(),code,start:Date.now()}
+ planRequest=req
+ if(code!==10)try{localStorage.setItem('ballet.schedule.pending',JSON.stringify(req))}catch{}
+ planStatus(code===10?'Запрашиваем расписание у сервера…':'Ждем подтверждения от сервера. Это может занять около минуты.')
+ planRender()
+ try{
+  const relay=await phoneChannel.open(secret)
+  if(planRequest!==req)return
+  await relay.send(req.id,code)
+ }catch{
+  if(planRequest===req)planEnd('Сервер не подтвердил запрос. Проверь связь и открой расписание еще раз.',true)
+ }
+}
+async function pollPlan(){
+ const req=planRequest
+ if(!req||planPolling||!secret||document.hidden)return
+ if(Date.now()-req.start>240000){
+  planEnd('Нет подтверждения. Проверь, что на сервере открыт Chrome с расширением 2.10.0 или новее. Затем заново открой расписание.',true)
+  return
+ }
+ planPolling=true
+ try{
+  const relay=await phoneChannel.open(secret)
+  const reply=(await relay.read(false)).filter(r=>r.id===req.id&&r.code>=11).pop()
+  if(!reply||planRequest!==req)return
+  if(reply.code===14){planEnd('Не удалось изменить расписание. Открой его еще раз.',true);return}
+  const h=reply.code===11?6:reply.code===12?24:0
+  if(req.code!==10&&h!==(req.code===8?6:24)){
+   planEnd('Сервер не подтвердил выбранный интервал. Проверь расписание.',true);return
+  }
+  planActive=h
+  if(!planValue||req.code!==10)planValue=h
+  const label=h?(req.code===10?'Сейчас':'Сохранено')+' · '+planLabel(h)+'\nСледующая проверка · '+stamp(reply.updated)+' МСК':'Автопроверка на паузе. Выбери интервал, чтобы ее включить.'
+  planEnd(label)
+ }catch{
+  if(planRequest===req)planStatus('Нет связи с сервисом команд. Продолжаем ждать ответ…',true)
+ }finally{planPolling=false}
+}
+$('clockBtn').onclick=()=>{
+ if(!$('scheduleBox').open)$('scheduleBox').showModal()
+ if(!secret){
+  planStatus('Проверять афишу можно каждые 6 часов или раз в день. Чтобы выбрать режим, подключи телефон в разделе «Публикация и iPhone» расширения на сервере.')
+  planRender();return
+ }
+ if(planRequest){planRender();pollPlan();return}
+ planValue=0;planActive=null
+ sendPlan(10)
+}
+for(const h of [6,24])$('every'+h).onclick=()=>{planValue=h;planRender()}
+$('planSave').onclick=()=>{
+ if(!planValue||!secret||$('planSave').disabled)return
+ sendPlan(planValue===6?8:9)
+}
+$('planClose').onclick=()=>$('scheduleBox').close()
+$('scheduleBox').onclose=()=>{
+ if(planRequest?.code===10)planRequest=null
+}
+$('planPair').onclick=()=>{$('scheduleBox').close();pairPrompt()}
+$('reload').onclick=()=>{
+ if(pending||working||loading||$('refreshBox').open)return
+ $('refreshHint').textContent=secret?'Сервер проверит все четыре театра. Это может занять несколько минут.':'Телефон не подключен к серверу. Загрузится последняя опубликованная афиша без новой проверки театров.'
+ $('refreshBox').showModal()
+}
+$('refreshNo').onclick=()=>$('refreshBox').close()
+$('refreshYes').onclick=()=>{
+ if(!$('refreshBox').open)return
+ $('refreshBox').close()
+ return requestPhone()
+}
+function restorePlan(){
+ if(!secret)return
+ try{
+  const req=JSON.parse(localStorage.getItem('ballet.schedule.pending')||'null')
+  if(req&&phoneChannel.valid(req.id)&&[8,9].includes(req.code)&&Number.isSafeInteger(req.start)&&Date.now()-req.start<240000){
+   planRequest=req;planValue=req.code===8?6:24
+   planStatus('Ждем подтверждения от сервера…')
+   pollPlan()
+  }
+ }catch{}
+}
+setInterval(()=>{if(planRequest)pollPlan()},8000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollPlan()})
+
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();trackPhone()}})
 window.addEventListener('pageshow',()=>{refresh();trackPhone()})
 window.addEventListener('hashchange',()=>{const code=takePair();if(code)pairPrompt(code)})
 setInterval(()=>{if(!document.hidden&&!pending)refresh()},60000)
 setInterval(()=>{if(pending)trackPhone()},12000)
 setupPhone()
+restorePlan()
 menu();repaint();refresh()
 })()
 </script></html>
