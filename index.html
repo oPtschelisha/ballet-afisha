@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.6"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
+<!doctype html><html lang="ru"><meta name="ballet-afisha" content="2.9.0"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#791a37"><meta name="apple-mobile-web-app-title" content="Балет"><title>Балет | Москва и Санкт-Петербург</title>
 <style>
 *{box-sizing:border-box}body{--text:Aptos,"Segoe UI",system-ui,Arial,sans-serif;--title:"Aptos Display",var(--text);margin:0;background:#faf9f7;color:#251f24;font:16px/1.4 var(--text);--b:#791a37;--line:#dedbd9}main{max-width:1280px;padding:26px 4%;margin:auto}header,.bar,nav,section,.tools,.datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{color:var(--b);font-size:14px}header b,small{font-size:13px;letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3{font:600 48px/1.1 var(--title);margin:14px 0}h1{letter-spacing:-1px}h2{font-size:32px;margin:6px 0}h3{font-size:25px}p{margin:5px 0}button,input,select,summary,a{font:inherit;color:inherit;cursor:pointer}button,input,select,.choice{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;min-height:42px}input,select{width:100%}button:hover,summary:hover,a:hover{color:var(--b);background:#f8edf1}button.on{color:white;background:var(--b);border-color:var(--b)}section{background:linear-gradient(112deg,#4c1226,#811d3c);color:white;padding:22px 26px;border-radius:14px;margin:20px 0}section small{color:#f5d6b1}section p{font-size:14px}section button{background:transparent;color:white;border-color:#bc8595}#dates{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}#dates a{color:white;border:1px solid #ffffff50;text-decoration:none;padding:11px 15px;border-radius:8px;text-align:center;font-size:14px}#dates a:hover{background:#ffffff20}#dates b{display:block;font:600 24px var(--title);margin-bottom:4px}#dates span{color:#ffe0e8}details.info{color:#58505a;font-size:14px;margin-bottom:20px}nav{justify-content:flex-start;gap:7px}nav button{border-radius:30px}.filters{display:grid;grid-template-columns:1.2fr 1.7fr;gap:12px;margin:18px 0 12px}label,.lab{font-size:14px;color:#625b60;display:block}input,select,.choice{margin-top:5px;color:#251f24}select{appearance:none;padding-right:24px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1L6 6L11 1' fill='none' stroke='%23791a37' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center no-repeat}.tools{justify-content:flex-start;font-size:14px}.tools button{background:none;border:none;text-decoration:underline;color:var(--b);margin-left:auto}input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 6px 2px 0;accent-color:var(--b)}.bar{margin:20px 0 10px}.bar sup{font:16px var(--text);color:var(--b)}.bar button{min-height:34px;padding:7px 12px}#list{border-top:1px solid #b6afb2}.row{display:grid;grid-template-columns:1.1fr 2fr 1.6fr 1.35fr .85fr .7fr;align-items:center;gap:14px;padding:15px 6px;border-bottom:1px solid var(--line)}.row:hover{background:white}.row em,.sub{display:block;color:#716972;font:14px/1.5 var(--text)}.row strong{font:600 19px var(--text)}.row a{font-size:14px;color:var(--b);text-align:right}.head{font-size:13px;color:#625b60}.price{white-space:nowrap}.tag{border-radius:5px;padding:5px 8px;display:inline-block;background:#eeedeb;font-size:14px}.priceTag,.one{background:#def1e9;color:#125541}.link{background:#e8eef5;color:#2e506e}.none{color:#99304a;background:#f7e5ea}.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.grid>*{min-width:0;text-align:center;padding:9px 1px}.grid button{min-height:68px}.grid b{display:block;font:600 20px var(--text)}.grid span{font-size:13px}.grid .don{border:2px solid var(--b)}.datebar{margin:14px 0}footer{margin:24px 0;font-size:14px;color:#625b60}#alert{background:#ffedc8;color:#60210d;padding:14px;border-radius:10px;margin-bottom:14px}#alert button{margin-left:10px}.choice{position:relative}.menu{position:absolute;background:white;left:0;top:100%;width:310px;max-width:84vw;padding:12px;box-shadow:0 8px 26px #33112224;z-index:5;border-radius:10px;max-height:300px;overflow:auto}.menu label{padding:7px}.menu input{margin-bottom:6px}
 @media(max-width:950px){.filters{grid-template-columns:1fr 1fr}.period{grid-column:1/-1}.row{grid-template-columns:1fr 1.6fr 1fr}.row a{text-align:left}.head{display:none}#dates{width:100%}}
@@ -92,11 +92,32 @@ header>span{display:flex;align-items:center;gap:8px;justify-content:space-betwee
 @media(max-width:950px){.filters>.lab{grid-column:1/-1}}
 #dates span{white-space:nowrap;font-variant-numeric:tabular-nums}
  .row .asofTicket{font-size:13px;color:#716972;margin-top:3px;white-space:nowrap}.row .asofTicket.outdated{color:#855718}
+.seatPrices{font-size:13px;font-variant-numeric:tabular-nums;margin:5px 0;line-height:1.55}.seatPrices summary{color:#791a37;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.seatPrices p{font-size:12px;line-height:1.35;color:#65545a}.seatPrices div{padding:3px 0;border-bottom:1px solid #e6dfe1}
+
+#remoteNote{padding:9px 12px;color:#245841;background:#e6f4eb;border-radius:8px;font-size:14px;margin:9px 0}
+#remoteNote.bad{color:#812734;background:#fff0df}
+#pairBox{width:min(92vw,410px);border:0;border-radius:16px;padding:22px;color:#251f24;box-shadow:0 12px 60px #31132142}
+#pairBox::backdrop{background:#30142178}
+#pairBox h2{font-size:26px;color:var(--b)}
+#pairBox p{margin:12px 0;font-size:15px}
+#pairBox input{font-size:16px}
+#pairError{color:#982333}
+#reload:disabled{opacity:.68}
+header>span{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#reload{flex-shrink:0;min-height:42px}
 </style>
 <main><header><b>Москва &nbsp; / &nbsp; Санкт-Петербург</b><span><span id="asof"></span><button id="reload" type="button">Обновить</button></span></header>
+<p id="remoteNote" role="status" hidden></p>
+<dialog id="pairBox" aria-labelledby="pairTitle">
+<h2 id="pairTitle">Подключить iPhone</h2>
+<p>Кнопка «Обновить» запустит проверку четырех театров на твоем сервере. Подтверждай только свой код из расширения.</p>
+<label id="pairEntry">Код из расширения<input id="pairSecret" type="password" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<p>Код сохранится в этом браузере. Через ntfy.sh передаются подписанные запросы и статусы. Сервис видит IP-адреса и время, но не получает код или ключ GitHub.</p>
+<p id="pairError" role="alert"></p>
+<button id="pairOk" class="on">Подключить</button> <button id="pairCancel">Отмена</button></dialog>
 <h1>Балетная афиша</h1>
 <div id="alert" hidden><span id="notice"></span> <button id="ack">Прочитано</button></div><section><div id="watch"><label for="favorite"><small id="mode">Автовыбор</small><span>Сменить спектакль</span></label><div class="pick"><select id="favorite" aria-label="Спектакль по умолчанию"></select></div><p id="subtitle"></p><p id="saveNote" role="status" hidden></p></div><div id="dates"></div><button id="only">Показать в расписании</button></section>
-<div id="problem" role="status" hidden></div><details class="info"><summary id="health">Источники</summary><p id="details" style="white-space:pre-line"></p><p>Московское время. «Обновить» загружает последнюю публикацию расширения. В МАМТ и в Большом без указания количества мест статус определяется по цене в афише. Есть цена – есть билеты. Нет цены – билетов нет. Под статусом указано время проверки. Через час число свободных мест скрывается. Статус по цене остается до следующей проверки. При сбое источника возможны устаревшие данные.</p></details>
+<div id="problem" role="status" hidden></div><details class="info"><summary id="health">Источники</summary><p id="details" style="white-space:pre-line"></p><p><span id="actionInfo"></span></p><button id="pairManual">Подключить телефон</button><button id="forget" hidden>Отключить этот телефон</button><p>Московское время. В МАМТ и в Большом без указания количества мест статус определяется по цене в афише. Есть цена – есть билеты. Нет цены – билетов нет. В Михайловском указано общее число цветных мест, включая места со специальными условиями. Нажми на минимальную цену под количеством мест, чтобы увидеть разбивку. Под статусом указано время проверки. Через час число свободных мест скрывается. Статус по цене остается до следующей проверки. При сбое источника возможны устаревшие данные.</p></details>
 <nav id="venues" aria-label="Театры"></nav>
 <div class="filters">
 <div class="lab">Спектакль<details class="choice" id="choice"><summary id="caption">Все спектакли</summary><div class="menu"><input type="search" id="search" placeholder="Найти спектакль" aria-label="Поиск"><button id="clear">Снять выбор</button><div id="titles"></div></div></details></div>
@@ -107,6 +128,57 @@ header>span{display:flex;align-items:center;gap:8px;justify-content:space-betwee
 <div id="calendar"></div><div id="list"></div>
 <footer>Время московское. В календаре бордовой рамкой отмечены дни показов выбранного в верхнем блоке спектакля. Ссылки открывают официальные сайты театров.</footer><dialog id="fallback"><p>Скопируй адрес и открой в Safari</p><input readonly id="address" aria-label="Адрес сайта театра"><form method="dialog"><button>Закрыть</button></form></dialog></main>
 <script>;(async()=>{
+function takePair(){
+ const m=location.hash.match(/^#pair=([a-f0-9]{32})$/)
+ if(!m)return ''
+ history.replaceState(null,'',location.pathname+location.search)
+ return m[1]
+}
+const pairCandidate=takePair()
+// The relay sees a random topic, timestamps, short status codes and signatures.
+// Neither the pairing secret nor the GitHub token is sent to it.
+const phoneChannel=(()=>{
+ const utf=s=>new TextEncoder().encode(s)
+ const hex=buf=>Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('')
+ const random=()=>hex(crypto.getRandomValues(new Uint8Array(16)))
+ const valid=s=>typeof s==='string'&&/^[a-f0-9]{32}$/.test(s)
+ const digest=async s=>hex(await crypto.subtle.digest('SHA-256',utf(s)))
+ async function open(key){
+  if(!valid(key))throw Error('key')
+  const url='https://ntfy.sh/'+(await digest('afisha/topic/1/'+key)).slice(0,40)
+  const mac=await crypto.subtle.importKey('raw',utf(key),{name:'HMAC',hash:'SHA-256'},false,['sign','verify'])
+  const options={cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'}
+  async function send(id,code,updated=0){
+   const msg=['a1',id,Date.now(),code,updated].join('.')
+   const body=msg+'.'+hex(await crypto.subtle.sign('HMAC',mac,utf(msg)))
+   const res=await fetch(url,{...options,method:'POST',body,signal:AbortSignal.timeout(11000)})
+   if(!res.ok)throw Error('relay')
+  }
+  async function read(requests=true){
+   const res=await fetch(url+'/json?poll=1&since='+(requests?'3m':'15m'),{...options,signal:AbortSignal.timeout(11000)})
+   if(!res.ok)throw Error('relay')
+   const raw=await res.text()
+   if(raw.length>524288)throw Error('oversize')
+   const out=[]
+   for(const line of raw.split('\n').slice(-100)){
+    if(!line||line.length>2048)continue
+    try{
+     const event=JSON.parse(line),msg=event.message
+     if(event.event!=='message'||typeof msg!=='string'||!/^a1\.[a-f0-9]{32}\.\d{13}\.[0-7]\.(?:0|\d{13})\.[a-f0-9]{64}$/.test(msg))continue
+     const [,id,time,code,updated,sig]=msg.split('.')
+     const age=Date.now()-Number(time)
+     if((code==='0')!==requests||age< -60000||age>(requests?180000:900000))continue
+     const bytes=Uint8Array.from(sig.match(/../g),n=>parseInt(n,16))
+     if(await crypto.subtle.verify('HMAC',mac,bytes,utf(msg.slice(0,-65))))out.push({id,time:+time,code:+code,updated:+updated})
+    }catch{}
+   }
+   return out.sort((a,b)=>a.time-b.time)
+  }
+  return {send,read}
+ }
+ return {random,valid,open,digest}
+})()
+
 function chooseBallet(rows,now,manual=''){
  const priority=['Дон Кихот','Лебединое озеро','Жизель']
  const key=t=>String(t).toLowerCase().replace(/\u0451/g,'е').replace(/["«»“”]/g,'').replace(/[\s–\u2014-]+/g,' ').trim()
@@ -150,15 +222,34 @@ function ticketView(v,d,t,n,s,a,p,url,qty){
   const available=p>0
   return {label:available?'Есть билеты':'Билетов нет',tone:available?'one':'none',available,showPrice:available,at,old:old||feed?.failed}
  }
+ if(v===3){
+  const outdated=old||!!feed?.failed
+  const available=!outdated&&a==='one'&&qty>0
+  const label=outdated?'Уточнить в театре':available?'На схеме '+qty:status[a]
+  return {label,tone:outdated?'unknown':a,available,showPrice:available&&p>0,at,old:outdated}
+ }
  const outdated=old||(v!==3&&(feed?.partial||feed?.failed))
  const available=!outdated&&a==='one'&&qty>0
  const label=outdated?'Уточнить в театре':available?(typeof portable!=='undefined'&&portable?'Было мест: ':'Мест: ')+qty:status[a]
  return {label,tone:outdated?'unknown':a,available,showPrice:!outdated&&p>0}
 }
+function placeWord(n){
+ return n%100>=11&&n%100<=14?'мест':n%10===1?'место':n%10>=2&&n%10<=4?'места':'мест'
+}
 function ticketCells(...r){
  const {label,tone,showPrice,at,old}=ticketView(...r)
+ let breakdown=''
+ if(r[0]===3&&showPrice){
+  const groups=feeds[3]?.seatPrices?.[r[7]]
+  if(Array.isArray(groups)&&groups.length&&groups.every(p=>Array.isArray(p)&&Number.isSafeInteger(p[0])&&Number.isSafeInteger(p[1])&&(p[2]===null||Number.isSafeInteger(p[2])))&&groups.reduce((sum,p)=>sum+p[1],0)===r[8]&&groups[0][0]===r[6]){
+   const price=n=>n.toLocaleString('ru-RU')+' ₽'
+   breakdown='<details class="seatPrices"><summary>'+price(groups[0][0])+' · '+groups[0][1]+' '+placeWord(groups[0][1])+'</summary>'+
+    groups.map(([p,n,k])=>'<div>'+price(p)+' · '+n+(k?' (из них ♿ '+k+')':'')+'</div>').join('')+
+    '<p>Все цветные места на схеме, включая места со специальными условиями. Часть мест может продаваться вместе.</p></details>'
+  }
+ }
  const note=at?'<em class="asofTicket'+(old?' outdated':'')+'">'+ticketDate.format(at).replace(', ',' · ')+'</em>':''
- return '<div><span class="tag '+tone+'">'+label+'</span>'+note+'</div><span class="price">'+(showPrice?r[6].toLocaleString('ru-RU')+' ₽':'–')+'</span>'
+ return '<div><span class="tag '+tone+'">'+label+'</span>'+breakdown+note+'</div><span class="price">'+(showPrice?r[6].toLocaleString('ru-RU')+' ₽':'–')+'</span>'
 }
 function resolveShow(r){
  r=priceRow(r)
@@ -356,21 +447,143 @@ async function refresh(force=false){
  $('reload').disabled=true
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000)
  try{
-  const res=await fetch('./afisha.json?minute='+Math.floor(Date.now()/60000),{cache:'no-store',credentials:'same-origin',signal:ctrl.signal})
+  const res=await fetch('./afisha.json?minute='+(force?Date.now():Math.floor(Date.now()/60000)),{cache:'no-store',credentials:'same-origin',signal:ctrl.signal})
   if(!res.ok||!res.headers.get('content-type')?.includes('application/json'))throw Error()
   const fresh=await res.json()
   if(fresh.app!=="ballet-afisha"||fresh.version!==1||fresh.feeds.length!==4||!fresh.feeds.every(f=>Array.isArray(f.rows)))throw Error()
   networkProblem=''
   apply(fresh)
+  receipt()
  }catch{
   networkProblem='Не удалось обновить страницу. Проверь подключение к интернету. Время последней проверки указано у каждого театра.'
   repaint()
- }finally{clearTimeout(timer);loading=false;lastCheck=Date.now();$('reload').disabled=false}
+ }finally{clearTimeout(timer);loading=false;lastCheck=Date.now();showButtons()}
 }
-$('reload').onclick=()=>refresh(true)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
-window.addEventListener('pageshow',()=>refresh())
-setInterval(()=>{if(!document.hidden)refresh()},60000)
+const linkKey='ballet.remote.1', taskKey='ballet.wait.1'
+let secret='',pending=null,working=false,checking=false
+const statusPhone=(text,bad=false)=>{
+ const box=$('remoteNote')
+ box.hidden=!text
+ box.textContent=text
+ box.classList.toggle('bad',bad)
+}
+function saveTask(next){
+ pending=next
+ try{if(next)localStorage.setItem(taskKey,JSON.stringify(next));else localStorage.removeItem(taskKey)}catch{}
+ showButtons()
+}
+function showButtons(){
+ $('reload').disabled=loading||working||!!pending
+ $('reload').classList.toggle('on',!!secret)
+ $('reload').textContent=pending||working?'Ждем ответ…':'Обновить'
+ $('reload').title=secret?'Проверить все четыре театра на сервере':'Загрузить опубликованную афишу'
+ $('forget').hidden=!secret
+ $('pairManual').hidden=!!secret
+ $('actionInfo').textContent=secret?'Этот телефон подключен. Кнопка «Обновить» запускает проверку четырех театров.':'«Обновить» загружает последнюю публикацию. Для запуска проверки открой «Публикация и iPhone» в расширении на сервере.'
+}
+function finishPhone(text,bad=false){
+ saveTask(null)
+ statusPhone(text,bad)
+}
+function receipt(){
+ const p=pending
+ if(!p||dataState.seed||!dataState.updated)return false
+ if((p.marker&&dataState.receipt===p.marker)||(p.updated&&dataState.updated>=p.updated)){
+  const weak=feeds.filter(f=>f.failed||f.partial).length
+  finishPhone(weak?'Данные обновлены частично. Проверь «Подробнее».':'Готово · Проверены все 4 театра · '+stamp(dataState.updated)+' МСК',!!weak)
+  return true
+ }
+ return false
+}
+async function trackPhone(){
+ const p=pending
+ if(!p||checking||document.hidden||receipt())return
+ checking=true
+ try{
+  const age=Date.now()-p.start
+  if(!p.updated){
+   try{
+    const rel=await phoneChannel.open(secret)
+    const reply=(await rel.read(false)).filter(r=>r.id===p.id).pop()
+    if(p!==pending)return
+    if(reply){
+     if(reply.code===4){finishPhone('Сервер уже проверяет афишу. Данные появятся после публикации.');return}
+     if(reply.code===5){finishPhone('Недавно уже был запуск с телефона. Подожди до 5 минут.',true);return}
+     if(reply.code>=6){finishPhone('Сервер не завершил проверку или публикацию. Проверь расширение.',true);return}
+     p.accepted=true
+     if(reply.code===2||reply.code===3)p.updated=reply.updated
+     saveTask(p)
+     statusPhone(p.updated?'Результат отправлен на GitHub. Ждем обновления страницы…':'Сервер принял запрос. Проверяем четыре театра…')
+    }
+   }catch{if(p===pending)statusPhone('Нет связи с ntfy.sh. Проверяю появление данных на сайте…',true)}
+  }
+  if(p!==pending)return
+  if(age>18000||p.updated)await refresh(true)
+  if(p!==pending||receipt())return
+  if(!p.accepted&&age>215000)finishPhone('Сервер не подтвердил запрос. Проверь Chrome и подключение телефона в расширении.',true)
+  else if(age>890000)finishPhone('Не удалось подтвердить обновление. Проверь публикацию на сервере.',true)
+ }finally{checking=false}
+}
+async function requestPhone(){
+ if(!secret)return refresh(true)
+ if(pending||working)return
+ working=true
+ showButtons()
+ statusPhone('Передаем запрос на сервер…')
+ try{
+  const channel=await phoneChannel.open(secret)
+  const id=phoneChannel.random(),start=Date.now()
+  const marker=(await phoneChannel.digest('receipt/'+id)).slice(0,32)
+  await channel.send(id,0)
+  saveTask({id,start,marker})
+  statusPhone('Запрос отправлен. Ждем подтверждения от Chrome на сервере…')
+ }catch{statusPhone('Не удалось подтвердить отправку через ntfy.sh. Проверь сеть и время последнего обновления.',true);refresh(true)}
+ finally{working=false;showButtons()}
+}
+function pairPrompt(code=''){
+ $('pairSecret').value=code
+ $('pairEntry').hidden=!!code
+ $('pairError').textContent=''
+ if(!$('pairBox').open)$('pairBox').showModal()
+}
+$('pairManual').onclick=()=>pairPrompt()
+$('pairCancel').onclick=()=>$('pairBox').close()
+$('pairBox').onclose=()=>{$('pairSecret').value=''}
+$('pairOk').onclick=()=>{
+ const next=$('pairSecret').value.toLowerCase().replace(/\s/g,'')
+ if(!phoneChannel.valid(next)){$('pairError').textContent='Нужны 32 знака кода из расширения.';return}
+ try{localStorage.setItem(linkKey,next)}catch{$('pairError').textContent='Разреши хранить данные сайта в Safari.';return}
+ secret=next
+ saveTask(null)
+ $('pairBox').close()
+ statusPhone('Код сохранен. Нажми «Обновить» для проверки всех четырех театров.')
+}
+$('forget').onclick=()=>{
+ try{localStorage.removeItem(linkKey)}catch{}
+ secret=''
+ finishPhone('Телефон отключен. Для отмены доступа всех устройств отключи их в расширении.')
+}
+function setupPhone(){
+ try{
+  const key=localStorage.getItem(linkKey)
+  if(phoneChannel.valid(key)){
+   secret=key
+   const task=JSON.parse(localStorage.getItem(taskKey)||'null')
+   if(task&&phoneChannel.valid(task.id)&&Number.isSafeInteger(task.start)&&Date.now()-task.start<900000){
+    pending=task;statusPhone('Проверяю состояние запроса…')
+   }else statusPhone('Телефон подключен · «Обновить» запускает проверку 4 театров')
+  }
+ }catch{}
+ showButtons()
+ if(pairCandidate)pairPrompt(pairCandidate)
+}
+$('reload').onclick=requestPhone
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();trackPhone()}})
+window.addEventListener('pageshow',()=>{refresh();trackPhone()})
+window.addEventListener('hashchange',()=>{const code=takePair();if(code)pairPrompt(code)})
+setInterval(()=>{if(!document.hidden&&!pending)refresh()},60000)
+setInterval(()=>{if(pending)trackPhone()},12000)
+setupPhone()
 menu();repaint();refresh()
 })()
 </script></html>
